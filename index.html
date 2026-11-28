@@ -75,7 +75,11 @@
     transition:transform .6s cubic-bezier(.2,.8,.2,1), opacity .5s ease;
     transform-origin:50% 90%;
   }
-  .photo img { width:100%; height:100%; object-fit:cover; border-radius:6px; display:block; pointer-events:none; }
+  /* Any photo size/shape fits the frame: whole picture shown, blurred copy fills the gaps */
+  .photo .frame { position:relative; width:100%; height:100%; border-radius:6px; overflow:hidden; background:#f6dbe8; }
+  .photo .frame .bg { position:absolute; inset:-24px; background-size:cover; background-position:center;
+                      filter:blur(16px) brightness(.97); transform:scale(1.1); }
+  .photo .frame img { position:relative; width:100%; height:100%; object-fit:contain; display:block; pointer-events:none; }
   .photo .cap { position:absolute; bottom:11px; left:0; right:0; color:#b0306a; font-size:1rem; font-weight:600; }
   .photo[data-pos="0"] { transform:translate(0,0) rotate(0) scale(1); z-index:5; }
   .photo[data-pos="1"] { transform:translate(16px,-12px) rotate(4deg) scale(.96); z-index:4; }
@@ -148,7 +152,7 @@
 <script>
   // ====== EDIT THESE ======
   const MY_NAME  = "Pamith";
-  const HER_NAME = "Gayani";
+  const HER_NAME = "Dilshani";
   const START = new Date("2026-10-28T19:43:00+05:30"); // she said yes
   const ANNIV = new Date("2026-11-28T19:43:00+05:30"); // 1 month
 
@@ -159,7 +163,11 @@
     { src: "images/2.jpg", cap: "My favourite smile 😊" },
     { src: "images/3.jpg", cap: "Us together 💑" },
     { src: "images/4.jpg", cap: "Best day ever ✨" },
-    { src: "images/5.jpg", cap: "Forever to go ❤️" }
+    { src: "images/5.jpg", cap: "Forever to go ❤️" },
+    { src: "images/6.jpg", cap: "My happy place 🥰" },
+    { src: "images/7.jpg", cap: "Our little moments 🌸" },
+    { src: "images/8.jpg", cap: "You and me 💞" },
+    { src: "images/9.jpg", cap: "Pure happiness 😍" }
   ];
   // ========================
 
@@ -235,13 +243,23 @@
   PHOTOS.forEach((p, i) => {
     const c = document.createElement("div");
     c.className = "photo";
+    const frame = document.createElement("div");
+    frame.className = "frame";
+    const bg = document.createElement("div");
+    bg.className = "bg";
     const img = new Image();
     img.alt = p.cap;
-    img.onerror = () => { img.onerror = null; img.src = placeholder(i + 1); };
+    img.onerror = () => {
+      img.onerror = null;
+      img.src = placeholder(i + 1);
+      bg.style.backgroundImage = 'url("' + img.src + '")';
+    };
     img.src = p.src;
+    bg.style.backgroundImage = 'url("' + p.src + '")';
+    frame.append(bg, img);
     const cap = document.createElement("div");
     cap.className = "cap"; cap.textContent = p.cap;
-    c.append(img, cap);
+    c.append(frame, cap);
     stack.appendChild(c);
     cards.push(c);
     const dot = document.createElement("i"); dots.appendChild(dot);
