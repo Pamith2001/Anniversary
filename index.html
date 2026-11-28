@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Our One Month 💖</title>
+<title>Our First Month Anniversary 💖</title>
 <style>
   :root { --soft:#ffd6e7; }
   * { box-sizing:border-box; margin:0; padding:0; }
@@ -98,6 +98,9 @@
   .dots i { width:9px; height:9px; border-radius:50%; background:rgba(255,255,255,.4); transition:.3s; }
   .dots i.on { background:#fff; transform:scale(1.3); }
 
+  .card.boom { animation:boomOut .6s ease-in forwards !important; }
+  @keyframes boomOut { 0%{transform:scale(1); opacity:1} 40%{transform:scale(1.15) rotate(-2deg)} 100%{transform:scale(1.7) rotate(6deg); opacity:0; filter:blur(8px)} }
+
   /* ===== Mobile fixes ===== */
   html, body { overflow-x:hidden; max-width:100%; }
   @supports (overflow:clip) { html, body, main { overflow-x:clip; } }
@@ -128,7 +131,7 @@
 
 <main>
   <div class="big-heart" id="bigHeart">💖</div>
-  <h1>Our First Month</h1>
+  <h1>Our First Month Anniversary</h1>
   <p class="names"><span id="n1">Me</span> &amp; <span id="n2">You</span></p>
 
   <!-- Countdown -->
@@ -172,7 +175,7 @@
   const MY_NAME  = "Pamith";
   const HER_NAME = "Dilshani";
   const START = new Date("2026-10-28T19:43:00+05:30"); // she said yes
-  const ANNIV = new Date("2026-11-28T19:43:00+05:30"); // 1 month
+  const ANNIV = new Date("2026-11-28T19:50:00+05:30"); // countdown ends (today 7:50 PM)
 
   // Put your photos in an "images" folder next to index.html, then list them here.
   // (Missing photos show a pink placeholder, so you can preview right now.)
@@ -215,10 +218,15 @@
   /* ---------- Celebration: hearts blast, then photos pop up ---------- */
   function celebrate() {
     celebrated = true;
-    $("countdownCard").classList.add("hidden");
-    $("celebrate").classList.remove("hidden");
-    $("message").textContent = "One month down, forever to go. I love you, " + HER_NAME + "! 💞";
+    const cc = $("countdownCard");
+    cc.classList.add("boom");
     heartBlast();
+    setTimeout(() => {
+      cc.classList.add("hidden");
+      cc.classList.remove("boom");
+      $("celebrate").classList.remove("hidden");
+      $("message").textContent = "One month down, forever to go. I love you, " + HER_NAME + "! 💞";
+    }, 600);
     setTimeout(heartBlast, 700);
     startConfetti();
     setTimeout(showGallery, 2200);
